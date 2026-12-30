@@ -272,3 +272,9 @@ The one gap worth acting on is the `customHeaders` block in `amplify.yml`. Those
 headers (`X-Frame-Options`, `Referrer-Policy`) should be set in Astro middleware to
 take effect in a Gen 3 deployment. The `X-Content-Type-Options` header is applied
 automatically by the Gen 3 CDN edge regardless.
+
+---
+
+## Header gap fix, 30 Dec 2026
+
+The gap found in this review is fixed. Astro edge middleware in src/middleware.ts sets X-Frame-Options SAMEORIGIN, Referrer-Policy strict-origin-when-cross-origin and X-Content-Type-Options nosniff on every response, with middlewareMode edge in astro.config.mjs so headers apply to prerendered pages and the /api/meko route. Tests cover the header values and wiring, 31 of 31 passing. Live headers verified on https://approval-receipt.amplify.app/ after deploy, Meko status source meko configured true.
