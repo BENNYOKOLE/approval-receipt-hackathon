@@ -1,0 +1,21 @@
+{
+  "description": "Approval cards bound to exact terms for AI agent actions. Protected preview, test mode only.",
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "approval-receipt",
+  "private": true,
+  "scripts": {
+    "build": "astro build",
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "start": "node server.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "type": "commonjs",
+  "version": "0.1.0",
+  "dependencies": {
+    "@aws-amplifygen3/adapter-astro": "^1.0.2",
+    "astro": "^7.5.5"
+  }
+}

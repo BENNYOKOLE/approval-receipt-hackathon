@@ -1,0 +1,11 @@
+{
+  // Amplify Gen 3 deployment. Astro adapter writes output to .amplify.
+  // MEKO_API_KEY must be a secret the app runtime can read, scope All.
+  // Backend scope reaches only the Amplify backend, not app server routes.
+  "name": "approval-receipt",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm test && npm run build",
+    "output_directory": ".amplify"
+  }
+}

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Approval Receipt product interface">
+<rect width="1200" height="800" rx="28" fill="#0b1220"/>
+<rect x="36" y="36" width="1128" height="728" rx="22" fill="#f4f7fb"/>
+<rect x="36" y="36" width="1128" height="74" rx="22" fill="#0e1a2e"/>
+<circle cx="88" cy="73" r="17" fill="#00a86b"/>
+<path d="M79 73l6 6 12-13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="118" y="82" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#ffffff">Approval Receipt</text>
+<text x="760" y="82" font-family="Arial, sans-serif" font-size="20" fill="#c7d2e3">Workspace   Audit log   Shared memory</text>
+<rect x="76" y="150" width="300" height="560" rx="18" fill="#ffffff" stroke="#dbe3ee"/>
+<text x="104" y="200" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#101828">Requests</text>
+<rect x="104" y="228" width="244" height="118" rx="14" fill="#ffffff" stroke="#00a86b" stroke-width="3"/>
+<text x="126" y="266" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#101828">Northwind Studio</text>
+<text x="126" y="296" font-family="Arial, sans-serif" font-size="20" fill="#344054">USD 1,250.00</text>
+<rect x="126" y="308" width="96" height="26" rx="13" fill="#e0ecff"/>
+<text x="140" y="327" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#1849a9">PENDING</text>
+<rect x="104" y="368" width="244" height="118" rx="14" fill="#ffffff" stroke="#dbe3ee"/>
+<text x="126" y="406" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#101828">Brightline Hosting</text>
+<text x="126" y="436" font-family="Arial, sans-serif" font-size="20" fill="#344054">USD 389.00</text>
+<rect x="126" y="448" width="88" height="26" rx="13" fill="#fef0c7"/>
+<text x="142" y="467" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#93370d">FROZEN</text>
+<rect x="104" y="508" width="244" height="118" rx="14" fill="#ffffff" stroke="#dbe3ee"/>
+<text x="126" y="546" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#101828">Cedar Legal</text>
+<text x="126" y="576" font-family="Arial, sans-serif" font-size="20" fill="#344054">USD 640.00</text>
+<rect x="126" y="588" width="68" height="26" rx="13" fill="#fee4e2"/>
+<text x="142" y="607" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#b42318">VOID</text>
+<rect x="412" y="150" width="430" height="560" rx="18" fill="#ffffff" stroke="#dbe3ee"/>
+<text x="448" y="200" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#101828">Approval card</text>
+<rect x="448" y="224" width="104" height="30" rx="15" fill="#e0ecff"/>
+<text x="466" y="245" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1849a9">PENDING</text>
+<rect x="448" y="278" width="358" height="238" rx="14" fill="#f8fafc" stroke="#dbe3ee"/>
+<text x="476" y="322" font-family="Arial, sans-serif" font-size="21" fill="#101828">You are approving exactly this:</text>
+<text x="476" y="364" font-family="Arial, sans-serif" font-size="21" fill="#101828"><tspan font-weight="700">Amount:</tspan> USD 1,250.00</text>
+<text x="476" y="404" font-family="Arial, sans-serif" font-size="21" fill="#101828"><tspan font-weight="700">Recipient:</tspan> Northwind Studio</text>
+<text x="476" y="444" font-family="Arial, sans-serif" font-size="21" fill="#101828"><tspan font-weight="700">Bank:</tspan> ending 4821</text>
+<text x="476" y="484" font-family="Arial, sans-serif" font-size="21" fill="#101828"><tspan font-weight="700">Reason:</tspan> Design invoice 1042</text>
+<text x="448" y="562" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#101828">Receipt hash, SHA-256</text>
+<rect x="448" y="582" width="358" height="52" rx="10" fill="#0e1a2e"/>
+<text x="468" y="615" font-family="monospace" font-size="19" fill="#7ee2b8">d057c6118aac5cd4...eef0e</text>
+<rect x="448" y="656" width="214" height="48" rx="24" fill="#00a86b"/>
+<text x="478" y="687" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#ffffff">Approve exact terms</text>
+<rect x="678" y="656" width="96" height="48" rx="24" fill="#ffffff" stroke="#d92d20" stroke-width="2"/>
+<text x="700" y="687" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#b42318">Reject</text>
+<rect x="878" y="150" width="246" height="560" rx="18" fill="#ffffff" stroke="#dbe3ee"/>
+<text x="906" y="200" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#101828">Shared memory</text>
+<rect x="906" y="228" width="150" height="30" rx="15" fill="#d3f8df"/>
+<text x="922" y="249" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#05603a">SOURCE: MEKO</text>
+<text x="906" y="306" font-family="Arial, sans-serif" font-size="19" fill="#344054">Remember approved</text>
+<text x="906" y="334" font-family="Arial, sans-serif" font-size="19" fill="#344054">receipts. Recall past</text>
+<text x="906" y="362" font-family="Arial, sans-serif" font-size="19" fill="#344054">approvals. Forget by id.</text>
+<rect x="906" y="402" width="190" height="48" rx="24" fill="#00a86b"/>
+<text x="934" y="433" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Remember receipt</text>
+<rect x="906" y="474" width="190" height="48" rx="24" fill="#ffffff" stroke="#98a2b3" stroke-width="2"/>
+<text x="962" y="505" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#101828">Recall</text>
+<rect x="906" y="546" width="190" height="48" rx="24" fill="#ffffff" stroke="#98a2b3" stroke-width="2"/>
+<text x="962" y="577" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#101828">Forget</text>
+</svg>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Approval Receipt for AI Agents. Approve the exact terms.</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Approval Receipt for AI Agents">
+<meta property="og:description" content="Approve the exact terms your AI agent prepared. Any change voids the approval, with a hash-chained audit log and shared memory.">
+<meta property="og:url" content="https://approval-receipt.amplify.app/">
+<meta property="og:image" content="https://approval-receipt.amplify.app/assets/product-ui.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Approval Receipt for AI Agents">
+<meta name="twitter:description" content="Approve the exact terms. Nothing else can ride on your yes.">
+<meta name="twitter:image" content="https://approval-receipt.amplify.app/assets/product-ui.svg">
+<meta name="description" content="Approval cards bound to exact terms. Any change voids the approval. Hash-chained audit log for AI agent actions.">
+<script>
+(function(){try{var saved=localStorage.getItem("approvalReceipt.theme");var theme=saved||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=theme;}catch(e){document.documentElement.dataset.theme="light";}})();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#workspace">Skip to workspace</a>
+<div class="preview-banner">Hackathon demo. Payments run in test mode. No live payments and no money movement.</div>
+<header class="nav">
+  <a class="brand" href="#top"><span class="seal">✓</span> Approval Receipt</a>
+  <span class="nav-actions"><button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">Dark</button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">Menu</button>
+    <nav id="site-nav">
+    <a href="#workspace">Workspace</a>
+    <a href="#audit">Audit log</a>
+    <a href="#memory">Shared memory</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#walkthrough">Get started</a>
+    <a href="support.html">Support</a>
+  </nav></span>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">For solo founders and small teams running AI agents</p>
+      <h1>Approve the exact terms. Nothing else can ride on your yes.</h1>
+      <p class="lede">Your agent prepares the payment. You approve one card showing the exact amount, recipient and bank details, bound to a SHA-256 hash. Change any term after approval and the approval becomes void, with the change highlighted and logged.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#workspace">See approvals in action</a>
+        <a class="btn ghost" href="#walkthrough">Start in minutes</a>
+      </div>
+      <ul class="hero-points">
+        <li>Supplier bank-change freeze before approval</li>
+        <li>Hash-chained audit log, exportable as CSV or JSON</li>
+        <li>Approval layer only. Funds never move through this app</li>
+      </ul>
+    </div>
+    <figure class="hero-media">
+      <img src="assets/product-ui.svg" width="1200" height="800" fetchpriority="high" alt="Approval Receipt workspace showing requests, an approval card with exact terms and receipt hash, and shared memory actions">
+      <figcaption>One approval, one receipt, one exact set of terms.</figcaption>
+    </figure>
+  </section>
+
+<div class="shell">
+    <aside class="rail" aria-label="App sections">
+      <a href="#workspace" data-rail="workspace">Workspace</a>
+      <a href="#audit" data-rail="audit">Audit log</a>
+      <a href="#memory" data-rail="memory">Shared memory</a>
+      <a href="#pricing" data-rail="pricing">Pricing</a>
+      <a href="support.html">Support</a>
+    </aside>
+    <div class="shell-main">
+  <section id="workspace" class="section">
+    <div class="section-head">
+      <h2>Approval workspace</h2>
+      <p>Three live cases show the guard at work: one clean payment, one bank-change attempt frozen for review, and one changed amount with approval void.</p>
+      <button id="reset-demo" class="btn small ghost" type="button">Reset workspace</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="grid">
+      <div class="panel">
+        <h3>Requests</h3>
+        <label class="search-label" for="request-search">Search requests</label>
+        <input id="request-search" type="search" placeholder="Recipient or reason">
+        <div class="chips" role="group" aria-label="Filter by status">
+          <button type="button" class="chip active" data-filter="all">All</button>
+          <button type="button" class="chip" data-filter="pending">Pending</button>
+          <button type="button" class="chip" data-filter="approved">Approved</button>
+          <button type="button" class="chip" data-filter="frozen">Frozen</button>
+          <button type="button" class="chip" data-filter="void">Void</button>
+        </div>
+        <div id="request-list" class="request-list"></div>
+        <h3 class="spaced">Saved supplier records</h3>
+        <div id="supplier-list"></div>
+        <form id="supplier-form" class="stack">
+          <h4>Add or update a saved supplier</h4>
+          <label>Supplier name <input name="name" required placeholder="Example Studio Ltd"></label>
+          <label>Bank or wallet details <input name="bankDetails" required placeholder="Account or wallet identifier"></label>
+          <button class="btn small" type="submit">Save supplier record</button>
+        </form>
+      </div>
+
+      <div class="panel detail" id="detail-panel">
+        <h3>Approval card</h3>
+        <div id="detail"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Create approval request</h3>
+        <form id="create-form" class="stack">
+          <label>Action type
+            <select name="actionType">
+              <option>Pay supplier invoice</option>
+              <option>Pay contractor</option>
+              <option>Send stablecoin payment</option>
+              <option>Refund customer</option>
+              <option>Other agent action</option>
+            </select>
+          </label>
+          <div class="row">
+            <label>Exact amount <input name="amount" type="number" min="0.01" step="0.01" required placeholder="1250.00"></label>
+            <label>Currency
+              <select name="currency"><option>USD</option><option>GBP</option><option>EUR</option><option>NGN</option><option>USDC</option></select>
+            </label>
+          </div>
+          <label>Recipient name <input name="recipient" required placeholder="Northwind Studio"></label>
+          <label>Recipient bank or wallet details <input name="bankDetails" required placeholder="Full account or wallet identifier"></label>
+          <label>Reason <input name="reason" required placeholder="March design invoice 1042"></label>
+          <label>Expiry time <input name="expiry" type="datetime-local" required></label>
+          <button class="btn primary" type="submit">Create request and hash terms</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="audit" class="section">
+    <div class="section-head">
+      <h2>Hash-chained audit log</h2>
+      <p>Every create, approve, reject, change, void and bank-change event links to the hash before it. Editing history breaks the chain.</p>
+      <div class="actions">
+        <button id="verify-chain" class="btn small" type="button">Verify chain</button>
+        <button id="export-csv" class="btn small ghost" type="button">Export CSV</button>
+        <button id="export-json" class="btn small ghost" type="button">Export JSON</button>
+        <span id="chain-result" role="status"></span>
+      </div>
+      <label class="search-label" for="audit-search">Search audit log</label>
+      <input id="audit-search" type="search" placeholder="Event, request or detail">
+    </div>
+    <div class="panel table-wrap"><table id="audit-table"></table></div>
+  </section>
+
+  <section id="memory" class="section">
+    <div class="section-head">
+      <h2>Shared memory with Meko</h2>
+      <p>Remember an approved receipt in the dedicated Meko datapack, recall past approvals, or forget one by memory id. The server route holds the API key. Bank details are masked to last 4 digits before storage. Every result names its source, shared memory or local fallback, in plain words.</p>
+      <p class="trace">Source: <strong id="meko-source">checking shared memory</strong></p>
+    </div>
+    <div class="panel meko-panel">
+      <div class="meko-grid">
+        <div class="meko-card">
+          <h3>Remember</h3>
+          <p>Store the approved receipt in shared memory for your team and agents.</p>
+          <button id="meko-remember" class="btn primary" type="button">Remember approved receipt</button>
+        </div>
+        <form id="meko-recall-form" class="meko-card">
+          <h3>Recall</h3>
+          <label for="meko-query">Search past approvals</label>
+          <input id="meko-query" name="query" placeholder="Recipient, amount or request id" value="Approval Receipt">
+          <button class="btn" type="submit">Recall approvals</button>
+        </form>
+        <form id="meko-forget-form" class="meko-card">
+          <h3>Forget</h3>
+          <label for="meko-memory-id">Memory id</label>
+          <input id="meko-memory-id" name="memoryId" placeholder="Memory id from remember or recall" required>
+          <button class="btn ghost" type="submit">Forget memory</button>
+        </form>
+      </div>
+      <p id="meko-status" class="meko-status" role="status"></p>
+      <div id="meko-results" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section">
+    <div class="section-head"><h2>Pricing</h2><p>Simple plans for solo founders and small teams. Checkout runs in test mode during the demo.</p></div>
+    <div class="pricing">
+      <article class="price-card">
+        <h3>Solo</h3><p class="price">$19<span>/month</span></p>
+        <ul><li>1 approver</li><li>100 approval receipts a month</li><li>Bank-change guard</li><li>Audit export</li></ul>
+        <a class="btn" href="#walkthrough" data-plan="Solo, $19/month">Choose Solo</a>
+      </article>
+      <article class="price-card featured">
+        <h3>Team</h3><p class="price">$49<span>/month</span></p>
+        <ul><li>5 approvers</li><li>1,000 approval receipts a month</li><li>Bank-change guard and freeze</li><li>Audit export and supplier records</li></ul>
+        <a class="btn primary" href="#walkthrough" data-plan="Team, $49/month">Choose Team</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="walkthrough" class="section">
+    <div class="section-head">
+      <h2>Get started</h2>
+      <p>Create your workspace, connect your agent, and approve your first exact-terms receipt. Demo checkout uses a test card. No charge is made and no money moves.</p>
+    </div>
+    <ol class="steps" id="steps">
+      <li class="active">1. Signup</li><li>2. Onboarding</li><li>3. Checkout</li><li>4. Confirmation</li>
+    </ol>
+    <div class="panel walk">
+      <form id="signup-form" class="stack step-panel">
+        <h3>Create your account</h3>
+        <label>Full name <input name="name" required placeholder="Ada Founder"></label>
+        <label>Work email <input name="email" type="email" required placeholder="ada@company.com"></label>
+        <label>Password <input name="password" type="password" required minlength="8" placeholder="8 characters or more"></label>
+        <button class="btn primary" type="submit">Create account</button>
+      </form>
+      <form id="onboarding-form" class="stack step-panel hidden">
+        <h3>Set up your workspace</h3>
+        <label>Workspace name <input name="workspace" required placeholder="Ada Ventures"></label>
+        <label>Agent or tool name <input name="agent" required placeholder="Invoice agent"></label>
+        <label>Plan <input name="plan" id="plan-field" value="Solo, $19/month" readonly></label>
+        <button class="btn primary" type="submit">Continue to checkout</button>
+      </form>
+      <form id="checkout-form" class="stack step-panel hidden">
+        <h3>Checkout</h3>
+        <p class="notice">Demo checkout with a test card. No charge is made.</p>
+        <label>Card number <input name="card" value="4242 4242 4242 4242" required inputmode="numeric"></label>
+        <div class="row">
+          <label>Expiry <input name="expiry" value="12/34" required></label>
+          <label>CVC <input name="cvc" value="123" required inputmode="numeric"></label>
+        </div>
+        <label class="check"><input type="checkbox" required> I agree to the <a href="terms.html">terms</a> and <a href="privacy.html">privacy policy</a>.</label>
+        <button class="btn primary" type="submit">Confirm plan</button>
+      </form>
+      <div id="confirmation" class="step-panel hidden">
+        <h3>You are ready to approve</h3>
+        <p id="confirmation-text"></p>
+        <p>Next step: approve the clean Northwind payment and watch the receipt bind to its hash.</p>
+        <a class="btn primary" href="#workspace" id="first-value">Go to the approval workspace</a>
+      </div>
+    </div>
+  </section>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>Approval Receipt for AI Agents by AIWEB3SIMPLIFIEDLAB</span>
+  <nav><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a><a href="#pricing">Pricing</a></nav>
+</footer>
+<dialog id="shortcut-help" aria-labelledby="shortcut-title">
+  <h2 id="shortcut-title">Keyboard shortcuts</h2>
+  <ul>
+    <li><kbd>/</kbd> Focus request search</li>
+    <li><kbd>A</kbd> Approve the selected pending request. Frozen and void rules still apply.</li>
+    <li><kbd>?</kbd> Open this help</li>
+    <li><kbd>Esc</kbd> Close dialogs and menus</li>
+  </ul>
+  <button class="btn primary" id="shortcut-close" type="button">Close</button>
+</dialog>
+<div id="toasts" aria-live="polite" aria-atomic="false"></div>
+<script src="core.js"></script>
+<script src="app.js"></script>
+<script src="meko-ui.js"></script>
+</body>
+</html>

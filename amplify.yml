@@ -1,0 +1,29 @@
+# AWS Amplify build specification.
+# Astro adapter writes deployment output to .amplify, including the
+# server-side /api/meko route. MEKO_API_KEY stays server side only.
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci
+        - npm test
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: .amplify
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
+customHeaders:
+  - pattern: '**/*'
+    headers:
+      - key: 'X-Content-Type-Options'
+        value: 'nosniff'
+      - key: 'Referrer-Policy'
+        value: 'strict-origin-when-cross-origin'
+      - key: 'X-Frame-Options'
+        value: 'SAMEORIGIN'
